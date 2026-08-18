@@ -1,0 +1,123 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "facebook-posts-details"
+dynamic = ["version"]
+description = "Extract public data from Facebook post, reel, video, photo and profile URLs, logged out and without an API key."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "binarykernal" }]
+# PyPI search matches these. GitHub does NOT read them -- set repository
+# topics separately (see tools/set_github_topics.sh).
+keywords = [
+    # what it is
+    "facebook",
+    "fb",
+    "facebook-scraper",
+    "fb-scraper",
+    "scraper",
+    "scraping",
+    "web-scraping",
+    "data-extraction",
+    # what people search when they want this instead of the official API
+    "facebook-api",
+    "facebook-graph-api",
+    "graph-api-alternative",
+    "no-api-key",
+    "no-login",
+    "free-facebook-api",
+    "public-data",
+    # the things it reads
+    "facebook-posts",
+    "facebook-post-details",
+    "facebook-post-scraper",
+    "facebook-reels",
+    "reels",
+    "facebook-reel-scraper",
+    "facebook-video",
+    "facebook-video-url",
+    "facebook-photo",
+    "facebook-story",
+    "facebook-profile",
+    "facebook-page",
+    "profile-scraper",
+    # the fields it returns
+    "likes-count",
+    "comments-count",
+    "share-count",
+    "views-count",
+    "followers-count",
+    "engagement-metrics",
+    "social-media-analytics",
+    "opengraph",
+    "metadata",
+    # who uses it
+    "osint",
+    "social-media",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Utilities",
+    "Environment :: Console",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+# TLSClientConfig lives in tls-client3, not the similarly named "tls-client"
+# package. Depending on the wrong one breaks every install.
+dependencies = ["tls-client3>=1.1.2"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/binarykernal/facebook-posts-details"
+Repository = "https://github.com/binarykernal/facebook-posts-details"
+Issues = "https://github.com/binarykernal/facebook-posts-details/issues"
+Changelog = "https://github.com/binarykernal/facebook-posts-details/blob/main/CHANGELOG.md"
+
+[project.scripts]
+facebook-posts-details = "facebook_posts_details.cli:_entrypoint"
+
+[tool.hatch.version]
+path = "src/facebook_posts_details/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/facebook_posts_details"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/tools",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+]
+# ~4 MB of cached pages: useful in the repo, not worth shipping in a release.
+exclude = ["/tests/fixtures"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: hits facebook.com; deselect with -m 'not network'"]
+addopts = "-ra"
